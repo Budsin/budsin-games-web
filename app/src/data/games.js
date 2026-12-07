@@ -2578,5 +2578,23 @@ export const GAMES = [
     "pro": false,
     "proRelease": null,
     "isNew": true
+  },
+  {
+    "id": "minecraft-story-mode.html",
+    "name": "minecraft story mode",
+    "title": "Minecraft: Story Mode",
+    "href": "minecraft-story-mode.html",
+    "cover": "portadas/minecraft-story-mode.webp",
+    "type": "port",
+    "category": {"es": "Port", "en": "Port", "pt": "Port"},
+    "label": {"es": "Prueba", "en": "Test", "pt": "Teste"},
+    "desc": {
+      "es": "Aventura narrativa (port web no oficial de terceros). Se abre en una pestaña aparte y la descarga es muy pesada, unos 6,8 GB: solo para PC con Chrome o Edge.",
+      "en": "Story-driven adventure (unofficial third-party web port). Opens in a separate tab and the download is very heavy, about 6.8 GB: PC with Chrome or Edge only.",
+      "pt": "Aventura narrativa (port web não oficial de terceiros). Abre em uma aba separada e o download é muito pesado, cerca de 6,8 GB: apenas para PC com Chrome ou Edge."
+    },
+    "pro": false,
+    "proRelease": null,
+    "isNew": true
   }
 ];
