@@ -49,10 +49,11 @@ def patch(html):
     once("if (!('serviceWorker' in navigator)) return;", "return; /* Budsin: sin service worker propio (el portal ya tiene el suyo en «/») */", "service worker")
     # Proxy propio del servidor de RobTop (Budsin Data, /api/data/gd): las redes de colegio bloquean los *.workers.dev del autor.
     # Va PRIMERO en las dos listas (niveles y cuentas); los del autor quedan de respaldo.
-    once('window.__gdProxyBases=(function(){var d=["https://boomlings.ale7208.workers.dev/?url=",',
-         'window.__gdProxyBases=(function(){var d=["' + OWN_PROXY + '","https://boomlings.ale7208.workers.dev/?url=",', "proxy propio (niveles)")
-    once('window.__gdAccountProxyBases=["https://boomlings.ale7208.workers.dev/?url=",',
-         'window.__gdAccountProxyBases=["' + OWN_PROXY + '","https://boomlings.ale7208.workers.dev/?url=",', "proxy propio (cuentas)")
+    # (el ancla es solo el inicio de la lista: el autor cambia cual proxy suyo va primero, p. ej. su Vercel del 5-dic-2026)
+    once('window.__gdProxyBases=(function(){var d=[',
+         'window.__gdProxyBases=(function(){var d=["' + OWN_PROXY + '",', "proxy propio (niveles)")
+    once('window.__gdAccountProxyBases=[',
+         'window.__gdAccountProxyBases=["' + OWN_PROXY + '",', "proxy propio (cuentas)")
     once("<body>", "<body>\n" + GTM_BODY, "noscript GTM")
     once("</body>", HOTKEY + "</body>", "classroom-hotkey")
     return html
