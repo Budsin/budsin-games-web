@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="icon" type="image/jpeg" href="https://games.budsin.dev/images.jpeg">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WKVW2STJ');</script>
+<!-- End Google Tag Manager -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2866089236522641" crossorigin="anonymous"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Among Us Legacy | Budsin Games</title>
+<style>
+html,body{margin:0;height:100%;background:#000;color:#fff;font:16px Arial,sans-serif;overflow:hidden}
+#gameContainer{position:absolute;inset:0}
+#gameContainer canvas{width:100vw!important;height:100vh!important;display:block}
+#msg{position:fixed;left:0;right:0;top:40%;text-align:center;z-index:5;pointer-events:none}
+#bar{width:min(360px,70vw);height:10px;background:#333;margin:12px auto;border-radius:6px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:#4caf50}
+</style></head><body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WKVW2STJ"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div id="msg"><div id="t">Cargando Among Us Legacy…</div><div id="bar"><i id="f"></i></div></div>
+<div id="gameContainer"></div>
+<script>
+// Archivos desde raw.githubusercontent.com con el commit FIJADO (wasm-rip/wasmrip, port legacy de ts).
+// Si ese repo cae, la página muestra el error y el juego no carga (no hay copia propia).
+var RAW="https://raw.githubusercontent.com/wasm-rip/wasmrip/a5eaf5327db4e035621edca48580a682776d2636/files/amongus/legacy/";
+window.serverurl="wss://nostaligafun.pages.dev"; // servidor online del port (de un tercero)
+// raw sirve JS como text/plain + nosniff: se baja como texto y se ejecuta con Blob
+fetch(RAW+"Build/UnityLoader.js").then(function(r){if(!r.ok)throw new Error("UnityLoader HTTP "+r.status);return r.text();}).then(function(js){
+  var s=document.createElement("script");
+  s.src=URL.createObjectURL(new Blob([js],{type:"text/javascript"}));
+  s.onload=function(){
+    UnityLoader.instantiate("gameContainer",RAW+"Build/AmongUSWebPortByTSProllyFinalBuild9.json",{
+      onProgress:function(g,p){document.getElementById("f").style.width=(p*100)+"%";
+        if(p===1)document.getElementById("msg").style.display="none";}
+    });
+  };
+  s.onerror=function(){document.getElementById("t").textContent="No se pudo ejecutar UnityLoader";};
+  document.head.appendChild(s);
+}).catch(function(e){document.getElementById("t").textContent="Error: "+e.message;});
+</script>
+<script src="https://games.budsin.dev/classroom-hotkey.js"></script>
+</body></html>
