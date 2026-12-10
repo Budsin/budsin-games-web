@@ -54,6 +54,10 @@ def patch(html):
          'window.__gdProxyBases=(function(){var d=["' + OWN_PROXY + '",', "proxy propio (niveles)")
     once('window.__gdAccountProxyBases=[',
          'window.__gdAccountProxyBases=["' + OWN_PROXY + '",', "proxy propio (cuentas)")
+    # Anuncios y analitica de Google (AdSense, medicion de calidad de trafico): el port los mandaba por nuestro proxy y este los
+    # rechazaba con 400 (33 en 24 h el 7-dic-2026). Se anaden a su lista de «no proxiar» para que salgan directo del navegador.
+    once('window.__gdProxyPass=["googletagmanager",',
+         'window.__gdProxyPass=["googlesyndication","adtrafficquality","www.google.com","googletagmanager",', "anuncios de Google sin proxy")
     once("<body>", "<body>\n" + GTM_BODY, "noscript GTM")
     once("</body>", HOTKEY + "</body>", "classroom-hotkey")
     return html
